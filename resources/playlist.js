@@ -8,7 +8,7 @@ const playlist = [
 
 const audio = document.getElementById("audio");
 const songTitle = document.getElementById("audio-info");
-const startTime = 5;
+const startTime = 0;
 let currentSongIndex = Math.floor(Math.random() * playlist.length);
 
 function playSong(index) {
