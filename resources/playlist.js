@@ -1,8 +1,8 @@
 const playlist = [
   {
-    title: "FML",
-    file: "resources/songs/FML.mp3",
-    artist: "Arizona Zervas",
+    title: "A World Of Your Own",
+    file: "resources/songs/AWorldofYourOwn.mp3",
+    artist: "Timothee Chalemet",
   },
 ];
 
