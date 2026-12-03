@@ -78,9 +78,10 @@ function startWallpaper() {
   let animationFrame = null;
   let previousTime = null;
   let elapsed = 0;
+  const playbackRate = 0.4;
 
   function draw(now) {
-    if (previousTime !== null) elapsed += Math.min(now - previousTime, 50) / 1000;
+    if (previousTime !== null) elapsed += Math.min(now - previousTime, 50) * playbackRate / 1000;
     previousTime = now;
 
     const scale = Math.min(window.devicePixelRatio, 1.5, 1920 / window.innerWidth);
