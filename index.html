@@ -1,103 +1,64 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta content="ðŸ”—" property="og:title" />
-  <meta content="/embed.png" property="og:image" />
-  <meta content="#000001" data-react-helmet="true" name="theme-color" />
-  <meta name="description" content="suda suda suda suda suda suda suda suda suda">
-  <meta name="keywords"
-    content="suda, sudalol, hoodsense, zapped script, prime script, shhhh streamable, shhhh exploit, shhhh executor, shhhh external, shhhh.lol" />
-
-  <title>sudaaaa</title>
-
-  <link rel="stylesheet" href="resources/main.css">
-  <link rel="stylesheet" href="resources/hover.css">
-  <link rel="stylesheet" href="resources/all.css" />
-  <link rel="icon" type="image/x-icon" href="resources/embed.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141412">
+  <meta name="description" content="Suda's profiles and featured track.">
+  <title>Suda</title>
+  <link rel="icon" href="resources/embed.png">
+  <link rel="stylesheet" href="resources/site.css">
+  <script src="resources/site.js" defer></script>
 </head>
+<body id="top">
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#top"><span></span>suda.one</a>
+      <nav aria-label="Page navigation"><a href="#track">Music</a><a href="#profiles">Profiles</a></nav>
+    </header>
+    <main>
+      <div class="hero">
+        <section class="intro" aria-labelledby="name">
+          <p class="eyebrow">Personal homepage</p>
+          <h1 id="name">suda<span>.</span></h1>
+          <div class="track" id="track">
+            <div class="track-heading">
+              <h2 class="eyebrow">Featured track</h2>
+              <a href="https://open.spotify.com/track/3WiUHWzBfHjpUxrvVQhax7">Open in Spotify <span aria-hidden="true">&#8599;</span></a>
+            </div>
+            <div id="spotify-controller" hidden><div id="spotify-mount"></div></div>
+            <iframe id="spotify-fallback" title="Spotify player for two faced by purc" src="https://open.spotify.com/embed/track/3WiUHWzBfHjpUxrvVQhax7?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </section>
+        <section class="discord-panel" aria-labelledby="discord-title" data-discord-id="1476683131284099316">
+          <div class="discord-card">
+            <p class="eyebrow" id="discord-title">Discord status</p>
+            <div class="discord-profile">
+              <span class="discord-avatar icon" aria-hidden="true">&#xf392;</span>
+              <div><h2>Suda</h2><p>@suda.exe</p></div>
+            </div>
+            <p class="presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-label">Status unavailable</span></p>
+            <p id="discord-activity" hidden></p>
+            <button class="copy" type="button" data-copy="suda.exe" aria-label="Copy Discord username">Copy username</button>
+            <p class="status" role="status"></p>
+          </div>
+        </section>
+      </div>
+      <section class="profiles" id="profiles" aria-labelledby="profiles-title">
+        <h2 class="eyebrow" id="profiles-title">Profiles</h2>
+        <ul>
+          <li><a class="profile" href="https://www.instagram.com/yo_its_suda/"><span class="icon" aria-hidden="true">&#xf16d;</span><span><strong>Instagram</strong><small>@yo_its_suda</small></span><span class="arrow" aria-hidden="true">&#8599;</span></a></li>
+          <li><a class="profile" href="https://www.tiktok.com/@xdsuda"><span class="icon" aria-hidden="true">&#xe07b;</span><span><strong>TikTok</strong><small>@xdsuda</small></span><span class="arrow" aria-hidden="true">&#8599;</span></a></li>
+          <li><a class="profile" href="https://www.youtube.com/@xdsuda"><span class="icon" aria-hidden="true">&#xf167;</span><span><strong>YouTube</strong><small>@xdsuda</small></span><span class="arrow" aria-hidden="true">&#8599;</span></a></li>
+          <li><div class="profile"><span class="moon" aria-hidden="true">&#9789;</span><span><strong>Lunar Client</strong><small>sudafps</small></span><button class="copy" type="button" data-copy="sudafps" aria-label="Copy Minecraft username">Copy</button></div></li>
+        </ul>
 
-<body>
-  <video class="bg-video fullscreen" id="video" loop muted playsinline preload="auto">
-    <source src="resources/background.mp4" type="video/mp4">
-  </video>
-
-  <input type="checkbox" autocomplete="off" id="overlay-toggle">
-  <div class="overlay fullscreen">
-    <div id="center">
-      <label for="overlay-toggle" onclick="mediaPlay()">
-        <span class="no-hover" style="font-family:'Roboto Mono',monospace;font-size:30px;text-shadow:0 0 .40em gray;">[
-          tap ]</span>
-        <span class="hover" style="font-family:'Roboto Mono',monospace;font-size:30px;text-shadow:0 0 .40em gray;">[
-          click ]</span>
-      </label>
-    </div>
+      </section>
+    </main>
   </div>
-
-  <div id="notification" class="hide">
-    <div class="content" id="notification-content"></div>
-  </div>
-
-  <audio id="audio" preload="auto"></audio>
-
-  <section class="fullscreen text-content flex-center">
-    <div>
-      <h1 style="font-size:45px;font-family:'Work Sans',sans-serif;text-shadow:0 0 .15em gray;">suda</h1>
-    </div>
-    <div class="mt-large">
-      <i class="fa-solid fa-cannabis" style="font-size:9px;text-shadow:0 0 .15em gray; margin: 0 5px;"></i>
-      <i class="fa-solid fa-cross" style="font-size:9px;text-shadow:0 0 .15em gray; margin: 0 5px;"></i>
-      <i class="fa-solid fa-tombstone" style="font-size:9px;text-shadow:0 0 .15em gray; margin: 0 5px;"></i>
-    </div>
-    <div class="mt-large">
-      <span id="quote" style="font-size:15px;font-family:'Roboto Mono',monospace;text-shadow:0 0 .15em gray;"></span>
-    </div>
-    <div class="mt-xl">
-      <h1 id="audio-info" style="font-size:10px;font-family:'Roboto Mono',monospace;text-shadow:0 0 .15em gray;">Artist
-        - Title</h1>
-    </div>
-    <div>
-      <h1 id="audio-time" style="font-size:9px;font-family:'Roboto Mono',monospace;text-shadow:0 0 .15em gray;">
-        *-â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“â€“ 00:00</h1>
-    </div>
-  </section>
-
-  <div class="volume-control">
-    <input type="range" min="0" max="100" value="30" class="volume-slider" id="volumeControl"
-      oninput="document.getElementById('audio').volume = this.value/100">
-  </div>
-
-  <div id="center" class="mt-xl social-links social-container" style="position: fixed; top: 75%;">
-    <a href="https://www.instagram.com/yo_its_suda/" class="hover-text" data-hover-text="@yo_its_suda">
-      <i class="fa-brands fa-instagram" style="font-size:36px;text-shadow:0 0 .15em #8134AF;color:#DD2A7B;"></i>
-    </a>
-    <a href="https://www.tiktok.com/@xdsuda" class="hover-text" data-hover-text="@xdsuda">
-      <i class="fa-brands fa-tiktok" style="font-size:36px;text-shadow:0 0 .15em #00f2ea;color:#fff;"></i>
-    </a>
-    <a href="https://www.youtube.com/@xdsuda" class="hover-text" data-hover-text="@xdsuda">
-      <i class="fa-brands fa-youtube" style="font-size:36px;text-shadow:0 0 .15em #ff3e3e;color:#ff3e3e;"></i>
-    </a>
-    <a href="https://www.twitch.tv/sudafps2" class="hover-text" data-hover-text="@sudafps2">
-      <i class="fa-brands fa-twitch" style="font-size:36px;text-shadow:0 0 .15em #6441a5;color:#6441a5;"></i>
-    </a>
-    <a class="hover-text" data-hover-text="@sudaaim">
-      <i class="fa-brands fa-discord" style="font-size:36px;text-shadow:0 0 .15em #7289DA;color:#7289DA;"></i>
-    </a>
-  </div>
-
-  <!-- Scripts -->
-  <script src="resources/typed.min.js"></script>
-  <script src="resources/jquery.min.js"></script>
-  <script src="resources/main.js"></script>
-  <script src="resources/protect.js"></script>
-  <script src="resources/playlist.js"></script>
-  <script src="resources/notification.js"></script>
-  <script src="resources/duration.js"></script>
-  <script src="resources/hover.js"></script>
 </body>
-
 </html>
+
+
+
+
