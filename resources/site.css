@@ -116,28 +116,35 @@ body { min-height: 100vh; }
 }
 [hidden] { display: none !important; }
 
-body::before, body::after {
+body::before, body::after, .wallpaper {
   content: "";
   position: fixed;
   pointer-events: none;
   z-index: -1;
 }
 body::before {
-  inset: -14%;
+  inset: 0;
   background: url("wallpaper.webp") center / cover;
-  animation: wallpaper-drift 18s ease-in-out infinite alternate;
+  z-index: -3;
+}
+.wallpaper {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
 }
 body::after {
   inset: 0;
-  background: linear-gradient(90deg, #0b0713d6, #0b071374 62%, #0b07136e);
+  background: linear-gradient(90deg, #0b0713b8, #0b07135e 62%, #0b071355);
 }
-@keyframes wallpaper-drift {
-  0% { transform: translate(-4%, -3%) rotate(-5deg) scale(1.02); }
-  48% { transform: translate(3%, 2%) rotate(4deg) scale(1.13, 1.04); }
-  100% { transform: translate(-2%, 4%) rotate(-2deg) scale(1.05, 1.13); }
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+footer { padding-bottom: 20px; }
+.motion-control {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--mono);
 }
 
 .server-card {
