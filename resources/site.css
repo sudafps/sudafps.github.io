@@ -164,3 +164,7 @@ footer { padding-bottom: 20px; }
 .server-card .copy { padding: 8px 12px; }
 .server-card .status { flex-basis: 100%; margin: 0; min-height: 0; }
 .server-card .status:empty { display: none; }
+
+.server-presence { margin-top: 8px; color: var(--muted); }
+[data-server-state="online"] .presence-dot { background: #3cce8b; }
+[data-server-state="offline"] .presence-dot { background: #f1757a; }

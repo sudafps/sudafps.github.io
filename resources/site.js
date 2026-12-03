@@ -88,3 +88,31 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     }
   });
 }
+
+const serverAddress = document.querySelector(".server-address").textContent.trim();
+const serverStatus = document.querySelector("#server-status");
+
+async function refreshServerStatus() {
+  let state = "unknown";
+  let label = "Status unavailable";
+  try {
+    const response = await fetch(
+      `https://api.mcsrvstat.us/3/${encodeURIComponent(serverAddress)}`,
+      { signal: AbortSignal.timeout(8000) },
+    );
+    if (!response.ok) throw new Error("Server status request failed");
+    const { online } = await response.json();
+    if (typeof online === "boolean") {
+      state = online ? "online" : "offline";
+      label = online ? "Online" : "Offline";
+    }
+  } catch {
+    // Leave the status unknown if the check fails.
+  }
+
+  serverStatus.parentElement.dataset.serverState = state;
+  if (serverStatus.textContent !== label) serverStatus.textContent = label;
+}
+
+refreshServerStatus();
+setInterval(refreshServerStatus, 300000);
