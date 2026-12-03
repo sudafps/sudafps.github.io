@@ -8,9 +8,27 @@ window.onSpotifyIframeApiReady = (api) => {
     height: 152,
     theme: "dark",
   }, (controller) => {
+    const firstInteraction = new AbortController();
+
+    function stopRetrying() {
+      firstInteraction.abort();
+    }
+
+    controller.addListener("playback_started", stopRetrying);
+    controller.addListener("playback_update", ({ data }) => {
+      if (data && !data.isPaused && data.position > 0) stopRetrying();
+    });
+
     controller.addListener("ready", () => {
       fallback.hidden = true;
       spotifyPanel.hidden = false;
+      const retryPlayback = () => {
+        stopRetrying();
+        controller.play();
+      };
+      const options = { signal: firstInteraction.signal };
+      window.addEventListener("click", retryPlayback, options);
+      window.addEventListener("keydown", retryPlayback, options);
       controller.play();
     });
   });
