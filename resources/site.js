@@ -58,15 +58,15 @@ if (/^\d{17,20}$/.test(discordId)) {
   setInterval(refreshDiscordStatus, 30000);
 }
 
-const status = document.querySelector(".status");
 for (const button of document.querySelectorAll("[data-copy]")) {
   button.addEventListener("click", async () => {
-    const username = button.dataset.copy;
+    const value = button.dataset.copy;
+    const status = button.closest("[data-copy-card]").querySelector(".status");
     try {
-      await navigator.clipboard.writeText(username);
-      status.textContent = `Copied ${username}.`;
+      await navigator.clipboard.writeText(value);
+      status.textContent = `Copied ${value}.`;
     } catch {
-      status.textContent = `Username: ${username}. Select the text to copy it.`;
+      status.textContent = `Copy manually: ${value}`;
     }
   });
 }
